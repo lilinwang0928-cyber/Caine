@@ -132,6 +132,34 @@ h2{font-size:clamp(26px,3.4vw,36px);margin:0;line-height:1.15}
 .zhfull .body p.reading{background:var(--mark)}
 .zhfull .body p.q{font-weight:600;font-size:19px;color:var(--ink)}
 .zhfull .body p.q:last-child{margin:22px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.chunks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.ck{background:var(--panel);border-radius:10px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px}
+section.scene:nth-of-type(even) .ck{background:var(--bg)}
+.ck .en{font:600 21px/1.35 "Source Serif 4",Georgia,serif;margin:0}
+.ck .zh{display:block;border:0;padding:0;margin:0;font-size:15px;color:var(--mute)}
+.ck .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.ck .src{font:500 13px "Noto Sans TC",sans-serif;background:none;border:0;color:var(--red);cursor:pointer;padding:4px 0;min-height:32px}
+.rec{display:flex;flex-wrap:wrap;gap:6px}
+.rec button{font:500 14px "Noto Sans TC",sans-serif;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.rec button:disabled{opacity:.4;cursor:default}
+.rec button.go{background:var(--slate);border-color:var(--slate);color:var(--chalk)}
+.rec button.on{background:var(--red);border-color:var(--red);color:#fff}
+.rec svg{width:14px;height:14px;fill:currentColor}
+.lvl{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.lvl i{display:block;height:100%;width:0;background:var(--red);transition:width .08s}
+.ck.done{box-shadow:inset 0 0 0 2px var(--ok)}
+.gold{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-top:28px}
+.gold .ck{background:var(--slate)!important;color:var(--chalk);padding:22px}
+.gold .ck .en{font-size:clamp(22px,2.6vw,28px);color:#fff}
+.gold .ck .zh{color:#e8d6a6;font-size:16px}
+.gold .ck .meta{color:#c8cbd6}
+.gold .rec button{background:transparent;color:var(--chalk);border-color:rgba(244,241,234,.35)}
+.gold .rec button.go{background:#e2b85c;border-color:#e2b85c;color:#18203a}
+.gold .rec button.on{background:var(--red);border-color:var(--red);color:#fff}
+.gold .lvl{background:rgba(244,241,234,.2)}
+.gh{font:700 18px "Noto Sans TC",sans-serif;margin:30px 0 0}
+.micnote{font-size:14px;color:var(--mute);margin:0 0 16px}
+.prog{font-family:"Big Shoulders Display",sans-serif;font-size:28px}
 .vstat{font-size:13px;color:var(--mute);margin:-6px 0 14px}
 .video{max-width:980px;margin:28px auto 0;background:var(--slate);color:var(--chalk);border-radius:10px;padding:clamp(16px,3vw,28px)}
 .video h3{font:800 clamp(24px,3.4vw,38px)/1.12 "Noto Sans TC",system-ui,sans-serif;margin:0 0 14px;text-wrap:balance;letter-spacing:-.01em}
@@ -200,8 +228,8 @@ textarea{width:100%;min-height:180px;font:17px/1.7 "Source Serif 4",serif;paddin
   <figure class="portrait"><img src="img/caine-portrait.webp" width="900" height="848" alt="Michael Caine 1933–2026 紀念照"></figure>
   <div class="htext">
    <h1 class="disp">How lucky were we<br>to work with Michael Caine?</h1>
-   <p>諾蘭悼念麥可・肯恩（1933–2026）的聲明，做成八場戲的英文精讀學習單。主線只有一句：<mark>幸運，是準備出來的</mark>。</p>
-   <ul class="goals"><li>讀懂一篇真實悼詞</li><li>學會三個高階句型</li><li>聽肯恩朗讀〈If—〉</li><li>寫一段自己的致謝</li></ul>
+   <p>諾蘭悼念麥可・肯恩（1933–2026）的聲明，做成九場戲的英文精讀學習單。主線只有一句：<mark>幸運，是準備出來的</mark>。</p>
+   <ul class="goals"><li>讀懂一篇真實悼詞</li><li>學會三個高階句型</li><li>聽肯恩朗讀〈If—〉</li><li>錄音跟讀語塊金句</li><li>寫一段自己的致謝</li></ul>
    <div class="strip" id="strip" role="group" aria-label="諾蘭與肯恩合作的八部電影"></div>
    <div class="role" id="role" aria-live="polite">點一格底片，看肯恩在那部片裡演誰。</div>
   </div>
@@ -217,7 +245,7 @@ textarea{width:100%;min-height:180px;font:17px/1.7 "Source Serif 4",serif;paddin
 <section class="scene band" id="sc1"><div class="wrap">
  <div class="head"><span class="tag">SCENE 1</span><h2>片場背景：二十年、八部片</h2></div>
  <div class="intro">
-  <figure class="poster"><img src="img/how-lucky.jpg" width="1400" height="1050" alt="夕陽下的片場，肯恩與諾蘭坐在導演椅上，各抱著大小安迪哥，標題寫著 How Lucky We Are"><figcaption>How Lucky We Are——注意標題用的是<b>現在式</b>，和全文最後一句 How lucky are we all…? 呼應（Scene 5 會再談）。</figcaption></figure>
+  <figure class="poster"><img src="img/how-lucky.jpg" width="1400" height="1050" alt="夕陽下的片場，肯恩與諾蘭坐在導演椅上，各抱著大小安迪哥，標題寫著 How Lucky We Are"><figcaption>How Lucky We Are——注意標題用的是<b>現在式</b>，和全文最後一句 How lucky are we all…? 呼應（Scene 6 會再談）。</figcaption></figure>
   <div class="cards">
   <div class="card"><strong>人物</strong><p style="margin:.4em 0 0">麥可・肯恩（Sir Michael Caine），英國演員，兩座奧斯卡得主，2026 年 12 月 1 日辭世，享壽 93 歲。克里斯多福·諾蘭（Christopher Nolan），英國導演。文中的 <b>Emma</b> 是諾蘭的妻子兼製片艾瑪·湯瑪斯（Emma Thomas）。</p></div>
   <div class="card"><strong>「幸運符」的由來</strong><p style="margin:.4em 0 0">從 2005 年《蝙蝠俠：開戰時刻》起，肯恩出現在諾蘭接下來的每一部片中，連《敦克爾克大行動》都以「聲音」客串，因此被稱為諾蘭的 lucky charm。2023 年的《奧本海默》是兩人合作以來第一部沒有肯恩的作品。</p></div>
@@ -241,14 +269,26 @@ textarea{width:100%;min-height:180px;font:17px/1.7 "Source Serif 4",serif;paddin
  <article class="zhfull" aria-labelledby="zhT"><p class="en">How Lucky We Are</p><h3 id="zhT">我們何其有幸</h3><p class="by">諾蘭悼詞・中文版全文。精讀完英文後，從頭到尾讀一遍中文，感受整篇的情感起伏；上方每句的「中」也是這個版本。按「朗讀中文全文」聽整篇，或點任一段從那裡開始念。</p><div class="tools zhtools"><button class="btn" id="zhPlay">朗讀中文全文</button><button class="btn ghost" id="zhStop">停止</button><select id="zhRate" aria-label="中文朗讀速度"><option value="0.8">慢速</option><option value="1" selected>正常</option><option value="1.2">稍快</option></select></div><p id="zhStat" style="margin:-4px 0 18px;font-size:13px;color:var(--mute)"></p><div class="body"><p class="q">「能夠與麥可・肯恩（Michael Caine）共事，我們是何等的幸運啊！」</p><p>艾瑪（Emma）一句簡單的問話，卻讓我潸然淚下。有時，唯有恰到好處的話語，才能如此觸動人心。</p><p>與麥可相識、共事的點點滴滴，無不浸潤在幸運之中。他身上那非凡的個人魅力與同理心，讓他與全世界的人產生共鳴。這種特質難以分析，也無須刻意探究，或許用「魔力」或「幸運」來形容，就已足夠。</p><p>然而，與麥可共事二十年，讓我親眼見證了，要成就這樣的幸運，背後究竟需要付出多少努力。</p><p>他總是第一個抵達片場，永遠做好萬全的準備。</p><p>二十年的合作歲月裡，他從未主動要求重拍一次，因為他總是準備得如此充分。然而，只要你有新的想法，他也總是欣然樂意嘗試。</p><p>在我們開始合作後不久，麥可便認定自己是我的幸運符。</p><p>而他說得沒錯。</p><p>能夠與這樣一位大師共事，我是何其有幸！他為電影注入了溫情、幽默與優雅。若沒有他，這些電影恐怕少了幾分令人共鳴的情感，也少了幾分人性的溫度。</p><p>而能夠與這樣一位傳奇人物共度時光，更是何其有幸！他不僅願意，甚至熱切地想要分享自己的人生智慧與經歷。</p><p>認識麥可，就彷彿沐浴在幸運的光芒之中，活在一個充滿無限可能、好奇心與創造力的世界裡。</p><p>在我們合作多年的某個夜晚，共進晚餐時，麥可曾溫柔地向我提議，我應該試著拍一部沒有他參與的電影。</p><p>如此一來，當有一天他無法再陪伴我時，我便能夠知道，即使沒有他，我依然有能力完成一部電影。</p><p>如今，他已經離開了，我才明白，自己永遠不必真正面對沒有他陪伴的創作旅程。</p><p>他將永遠與我同在，因為他已如此深刻地改變了我。</p><p>正如他在那無與倫比的演藝生涯中，透過一部部精彩絕倫的作品，深深地影響並改變了每一位欣賞過他演出的人。</p><p class="q">能夠認識麥可・肯恩，我們所有人，何其有幸！</p></div></article>
 </div></section>
 
+<section class="scene band" id="sc9"><div class="wrap">
+ <div class="head"><span class="tag">SCENE 3</span><h2>口說：語塊與金句跟讀</h2><span class="prog" id="ckProg">0 / 9</span></div>
+ <p class="lead">先聽示範，再錄下自己的聲音，按「對比」會先播示範、緊接著播你的錄音，耳朵比一比哪裡不一樣。最快的方法：按「一鍵跟讀」，聽完示範自動開始錄音，錄完自動對比。</p>
+ <div class="tools"><div class="seg" role="group" aria-label="語音"><button data-v="us" aria-pressed="true">美式</button><button data-v="uk" aria-pressed="false">英式</button><button data-v="kk" aria-pressed="false">Kokoro AI 錄音</button></div></div>
+ <p class="vstat"></p>
+ <p class="micnote" id="micNote">第一次錄音時，瀏覽器會詢問是否允許使用麥克風，請按「允許」。錄音只留在這個頁面，不會上傳。</p>
+ <h3 class="gh" style="margin-top:8px">本篇核心語塊</h3><p class="micnote" style="margin:4px 0 14px">把語塊當成一個單位整塊說出來，不要一個字一個字念。</p>
+ <div class="chunks" id="chunks"></div>
+ <h3 class="gh">學習金句</h3>
+ <div class="gold" id="golds"></div>
+</div></section>
+
 <section class="scene band" id="sc3"><div class="wrap">
- <div class="head"><span class="tag">SCENE 3</span><h2>理解：一次到位</h2><span class="score" id="qscore">0 / 7</span></div>
+ <div class="head"><span class="tag">SCENE 4</span><h2>理解：一次到位</h2><span class="score" id="qscore">0 / 7</span></div>
  <p class="lead">像肯恩一樣，每題只拍一次：第一次選的答案就算分。</p>
  <div class="grid2" id="quiz"></div>
 </div></section>
 
 <section class="scene band" id="sc4"><div class="wrap">
- <div class="head"><span class="tag">SCENE 4</span><h2>文法鏡頭：三個句型</h2></div>
+ <div class="head"><span class="tag">SCENE 5</span><h2>文法鏡頭：三個句型</h2></div>
  <div class="grid2">
   <div class="card">
    <strong>① 感嘆問句 How + 形容詞 + be + 主詞 + to V?</strong>
@@ -273,7 +313,7 @@ textarea{width:100%;min-height:180px;font:17px/1.7 "Source Serif 4",serif;paddin
 </div></section>
 
 <section class="scene band" id="sc5"><div class="wrap">
- <div class="head"><span class="tag">SCENE 5</span><h2>修辭：同一個問題問了三次</h2></div>
+ <div class="head"><span class="tag">SCENE 6</span><h2>修辭：同一個問題問了三次</h2></div>
  <p class="lead">全文用「How lucky…?」開頭、在中間、在結尾各出現一次。每一次「誰」幸運？時態是什麼？</p>
  <div class="frame3" id="frames"></div>
  <button class="btn" id="fCheck" style="margin-top:14px">對答案</button>
@@ -281,7 +321,7 @@ textarea{width:100%;min-height:180px;font:17px/1.7 "Source Serif 4",serif;paddin
 </div></section>
 
 <section class="scene band" id="sc6"><div class="wrap">
- <div class="head"><span class="tag">SCENE 6</span><h2>寫作：給一個讓你「幸運」的人</h2></div>
+ <div class="head"><span class="tag">SCENE 7</span><h2>寫作：給一個讓你「幸運」的人</h2></div>
  <div class="read">
   <div>
    <p class="lead" style="margin-bottom:10px">諾蘭說，肯恩的「好運」背後是「永遠第一個到片場、完全準備好」。寫 3–5 句英文，獻給一位讓你覺得幸運的老師、家人或朋友，試著用上三個句型。</p>
@@ -294,7 +334,7 @@ textarea{width:100%;min-height:180px;font:17px/1.7 "Source Serif 4",serif;paddin
 </div></section>
 
 <section class="scene band" id="sc7"><div class="wrap">
- <div class="head"><span class="tag">SCENE 7</span><h2>肯恩的聲音：〈If—〉</h2></div>
+ <div class="head"><span class="tag">SCENE 8</span><h2>肯恩的聲音：〈If—〉</h2></div>
  <p class="lead">先看肯恩朗讀，再逐行精讀。〈If—〉是吉卜林 1910 年發表、寫給兒子的忠告詩。點字發音、▶ 逐字亮起、「中」看翻譯，用法和 Scene 2 一樣。</p>
  <div class="video"><h3>IF, Rudyard Kipling's poem, recited by Sir Michael Caine</h3><div class="vbox" data-vid="EEFMVIfl2UY"></div><p>〈If—〉是英國詩人吉卜林（Rudyard Kipling）寫給兒子的詩，談沉著、自律與面對成敗。聽肯恩的聲音朗讀它，再對照諾蘭說的「好運是準備出來的」。</p></div>
  <div style="height:24px"></div>
@@ -309,8 +349,8 @@ textarea{width:100%;min-height:180px;font:17px/1.7 "Source Serif 4",serif;paddin
 </div></section>
 
 <section class="scene band" id="sc8"><div class="wrap">
- <div class="head"><span class="tag">SCENE 8</span><h2>視覺手記：「如果」的實踐者</h2></div>
- <p class="lead">先聽 Podcast，再看十五張手記。手記把〈If—〉的詩句對到肯恩真實的一生。左右滑動或按箭頭翻頁，點圖放大；有「對應原文」的頁面，按一下就跳到 Scene 2 或 Scene 7 的那一句。</p>
+ <div class="head"><span class="tag">SCENE 9</span><h2>視覺手記：「如果」的實踐者</h2></div>
+ <p class="lead">先聽 Podcast，再看十五張手記。手記把〈If—〉的詩句對到肯恩真實的一生。左右滑動或按箭頭翻頁，點圖放大；有「對應原文」的頁面，按一下就跳到 Scene 2 或 Scene 8 的那一句。</p>
  <div class="pod">
   <button class="pplay" id="podPlay" aria-label="播放 Podcast"><svg viewBox="0 0 24 24" id="podIco"><path d="M7 4l13 8-13 8z"/></svg></button>
   <div><p class="ptitle">Podcast<br>Knowing Michael Caine</p><p class="psub">約 14 分鐘。先聽一遍，再邊聽邊翻下方手記，聽到哪一段就點對應的縮圖。</p>
@@ -340,7 +380,7 @@ const films=[["2005","Batman Begins","蝙蝠俠：開戰時刻","管家阿福 Al
 $("#strip").innerHTML=films.map((f,i)=>`<button class="frame" aria-pressed="false" data-i="${i}"><b>${f[0]}</b><span>${f[2]}</span></button>`).join("");
 $("#strip").addEventListener("click",e=>{const b=e.target.closest(".frame");if(!b)return;document.querySelectorAll(".frame").forEach(x=>x.setAttribute("aria-pressed",x===b));const f=films[b.dataset.i];$("#role").innerHTML=`<strong>${f[1]}</strong>（${f[0]}）— 肯恩飾演：${f[3]}`;});
 
-const scenes=[["sc1","1 背景"],["sc2","2 精讀"],["sc3","3 理解"],["sc4","4 文法"],["sc5","5 修辭"],["sc6","6 寫作"],["sc7","7 If—"],["sc8","8 手記"]];
+const scenes=[["sc1","1 背景"],["sc2","2 精讀"],["sc9","3 口說"],["sc3","4 理解"],["sc4","5 文法"],["sc5","6 修辭"],["sc6","7 寫作"],["sc7","8 If—"],["sc8","9 手記"]];
 $("#nav").innerHTML=scenes.map(s=>`<button data-target="${s[0]}">${s[1]}</button>`).join("");
 $("#nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)document.getElementById(b.dataset.target).scrollIntoView({behavior:"smooth"});});
 {const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("cur",b.dataset.target===e.target.id));const b=document.querySelector(`#nav [data-target=${e.target.id}]`);if(b)b.parentElement.scrollTo({left:b.offsetLeft-40,behavior:"smooth"});}});},{rootMargin:"-45% 0px -50% 0px"});document.querySelectorAll("section.scene").forEach(x=>io.observe(x));}
@@ -375,7 +415,7 @@ const clearHL=()=>document.querySelectorAll(".w.hl").forEach(e=>e.classList.remo
 let curHL=null;
 function hl(i,k){const el=document.querySelector(`.w[data-i="${i}"][data-k="${k}"]`);if(el===curHL)return;clearHL();curHL=el;if(el)el.classList.add("hl");}
 const au=new Audio();au.preload="none";
-function stopAll(){run++;document.querySelectorAll(".zhfull .body p.reading").forEach(p=>p.classList.remove("reading"));try{const p=document.getElementById("pod");if(p&&!p.paused)p.pause();}catch(e){}try{syn&&syn.cancel();}catch(e){}clearInterval(keep);try{au.pause();}catch(e){}cancelAnimationFrame(raf);clearHL();curHL=null;}
+function stopAll(){run++;try{if(typeof mineAu!=="undefined")mineAu.pause();}catch(e){}document.querySelectorAll(".zhfull .body p.reading").forEach(p=>p.classList.remove("reading"));try{const p=document.getElementById("pod");if(p&&!p.paused)p.pause();}catch(e){}try{syn&&syn.cancel();}catch(e){}clearInterval(keep);try{au.pause();}catch(e){}cancelAnimationFrame(raf);clearHL();curHL=null;}
 function tokAt(i,c){const o=offs[i];let k=0;for(let j=0;j<o.length;j++){if(o[j]<=c)k=j;else break;}return k;}
 function webSpeak(text,onEnd,onBound,onStart){if(!syn){onEnd&&onEnd();return;}try{const u=new SpeechSynthesisUtterance(text);const v=VO[mode==="uk"?"uk":"us"];if(v){u.voice=v;u.lang=v.lang;}else u.lang=mode==="uk"?"en-GB":"en-US";u.rate=.92;if(onBound)u.onboundary=onBound;u.onstart=onStart||null;u.onend=()=>{clearInterval(keep);onEnd&&onEnd();};u.onerror=u.onend;syn.speak(u);keep=setInterval(()=>{if(!syn.speaking)clearInterval(keep);else{syn.pause();syn.resume();}},10000);}catch(e){}}
 function playSentence(i,next){stopAll();const id=run;const s=SN[i];
@@ -528,6 +568,56 @@ function zhRead(i){stopAll();if(!syn)return;const id=run;
 $("#zhPlay").addEventListener("click",()=>zhRead(0));
 $("#zhStop").addEventListener("click",stopAll);
 zhPs.forEach((p,k)=>p.addEventListener("click",()=>zhRead(k)));
+const CK=[
+["drenched in luck","浸潤在幸運之中",2],["charisma and empathy","個人魅力與同理心",2],["to see firsthand","親眼見證",3],
+["how much work went into being that lucky","那份幸運背後付出了多少努力",3],["my lucky charm","我的幸運符",5],
+["bask in the glow of good fortune","沐浴在幸運的光芒中",8],["a world of possibility and curiosity and creativity","充滿可能性、好奇心與創造力的世界",8],
+["Luck is built through preparation.","幸運，源自日復一日的準備。",-1],
+["Great teachers prepare us to move forward without them, yet their influence stays with us.","真正的良師，讓我們有能力獨立前行，而他們的影響力，始終與我們同行。",-1]];
+const IC={play:'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',rec:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/></svg>',stop:'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',cmp:'<svg viewBox="0 0 24 24"><path d="M4 7h12l-3-3 1.4-1.4L20 8l-5.6 5.4L13 12l3-3H4zM20 17H8l3 3-1.4 1.4L4 16l5.6-5.4L11 12l-3 3h12z"/></svg>'};
+const card=(c,i)=>`<div class="ck" data-c="${i}"><p class="en">${c[0]}</p><span class="zh">${c[1]}</span>
+ <div class="rec"><button class="go" data-a="shadow">${IC.play}一鍵跟讀</button><button data-a="model">${IC.play}示範</button><button data-a="rec">${IC.rec}錄音</button><button data-a="mine" disabled>${IC.play}我的</button><button data-a="cmp" disabled>${IC.cmp}對比</button></div>
+ <div class="lvl" aria-hidden="true"><i></i></div>
+ <div class="meta"><span class="st">尚未錄音</span>${c[2]>=0?`<button class="src" data-s="${c[2]}">看原句 ↗</button>`:""}</div></div>`;
+$("#chunks").innerHTML=CK.slice(0,7).map((c,i)=>card(c,i)).join("");
+$("#golds").innerHTML=CK.slice(7).map((c,i)=>card(c,i+7)).join("");
+const REC={},doneC=new Set();
+const ckEl=i=>document.querySelector(`.ck[data-c="${i}"]`);
+const setSt=(i,t)=>{ckEl(i).querySelector(".st").textContent=t;};
+function markDone(i){doneC.add(i);ckEl(i).classList.add("done");$("#ckProg").textContent=`${doneC.size} / ${CK.length}`;if(doneC.size===CK.length)done("sc9");}
+function playModel(i,cb){stopAll();const id=run;const fin=()=>{if(id===run&&cb)cb();};
+ if(mode==="kk"){au.src=`audio/c${i}.mp3`;au.onended=fin;au.play().catch(()=>setSt(i,"示範音檔無法播放"));}else webSpeak(CK[i][0].replace(/[.]/g,""),fin);}
+var mineAu=new Audio();
+function playMine(i,cb){if(!REC[i])return;stopAll();const id=run;mineAu.src=REC[i].url;mineAu.onended=()=>{if(id===run&&cb)cb();};mineAu.play().catch(()=>{});}
+let stream=null,mr=null,recIdx=-1,actxR=null,anaR=null,lvlRaf=0,recTimer=0;
+async function getMic(){if(stream)return stream;if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("nomic");stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});return stream;}
+function micFail(i){setSt(i,"無法使用麥克風");$("#micNote").innerHTML='這個視窗不允許使用麥克風（claude.ai 預覽會擋住）。請在部署後的網站（GitHub Pages）上錄音，或用下方按鈕上傳手機錄好的音檔：<br><label class="btn ghost" style="display:inline-flex;align-items:center;margin-top:8px;cursor:pointer">上傳錄音到「'+CK[i][0].slice(0,24)+'」<input type="file" accept="audio/*" data-up="'+i+'" hidden></label>';}
+async function startRec(i,maxMs){stopAll();try{await getMic();}catch(e){micFail(i);return false;}
+ if(mr&&mr.state==="recording")mr.stop();
+ const types=["audio/webm;codecs=opus","audio/mp4","audio/webm",""];const type=types.find(t=>!t||(window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t)));
+ try{mr=new MediaRecorder(stream,type?{mimeType:type}:undefined);}catch(e){micFail(i);return false;}
+ const chunks=[];recIdx=i;mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+ return new Promise(res=>{mr.onstop=()=>{cancelAnimationFrame(lvlRaf);clearTimeout(recTimer);const el=ckEl(i);el.querySelector('[data-a="rec"]').classList.remove("on");el.querySelector('[data-a="rec"]').innerHTML=IC.rec+"錄音";el.querySelector(".lvl i").style.width="0";
+   if(!chunks.length){setSt(i,"沒有錄到聲音");res(false);return;}
+   if(REC[i])URL.revokeObjectURL(REC[i].url);const blob=new Blob(chunks,{type:mr.mimeType||type||"audio/webm"});REC[i]={url:URL.createObjectURL(blob)};
+   el.querySelector('[data-a="mine"]').disabled=false;el.querySelector('[data-a="cmp"]').disabled=false;setSt(i,"已錄好，可以對比");markDone(i);recIdx=-1;res(true);};
+  mr.start();const el=ckEl(i);const b=el.querySelector('[data-a="rec"]');b.classList.add("on");b.innerHTML=IC.stop+"停止";setSt(i,"錄音中…");
+  try{actxR=actxR||new (window.AudioContext||window.webkitAudioContext)();if(actxR.state==="suspended")actxR.resume();const src=actxR.createMediaStreamSource(stream);anaR=actxR.createAnalyser();anaR.fftSize=512;src.connect(anaR);const buf=new Uint8Array(anaR.fftSize);const bar=el.querySelector(".lvl i");
+   const tick=()=>{anaR.getByteTimeDomainData(buf);let m=0;for(const v of buf)m=Math.max(m,Math.abs(v-128));bar.style.width=Math.min(100,m/1.1)+"%";lvlRaf=requestAnimationFrame(tick);};tick();}catch(e){}
+  if(maxMs)recTimer=setTimeout(()=>{if(mr&&mr.state==="recording")mr.stop();},maxMs);});}
+function stopRec(){if(mr&&mr.state==="recording")mr.stop();}
+function compare(i){setSt(i,"對比：先聽示範…");playModel(i,()=>{setSt(i,"對比：換你的錄音…");setTimeout(()=>playMine(i,()=>setSt(i,"對比完成。哪裡不一樣？再錄一次試試")),350);});}
+function modelLen(i){return mode==="kk"?[1300,2090,1640,2750,1510,2620,4570,2410,6080][i]:CK[i][0].length*85+600;}
+document.querySelectorAll("#chunks,#golds").forEach(box=>box.addEventListener("click",async e=>{
+ const s=e.target.closest(".src");if(s){const el=$("#s"+s.dataset.s);if(el){el.scrollIntoView({block:"center",behavior:"smooth"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");}return;}
+ const b=e.target.closest("button[data-a]");if(!b||b.disabled)return;const i=+b.closest(".ck").dataset.c,a=b.dataset.a;
+ if(a==="model"){setSt(i,"示範播放中…");playModel(i,()=>setSt(i,REC[i]?"已錄好，可以對比":"換你說說看"));}
+ else if(a==="rec"){if(recIdx===i&&mr&&mr.state==="recording")stopRec();else startRec(i,15000);}
+ else if(a==="mine")playMine(i);
+ else if(a==="cmp")compare(i);
+ else if(a==="shadow"){setSt(i,"仔細聽示範…");playModel(i,async()=>{setSt(i,"換你說！");const ok=await startRec(i,modelLen(i)*1.6+1200);if(ok)setTimeout(()=>compare(i),300);});}
+}));
+document.addEventListener("change",e=>{const f=e.target.closest("input[data-up]");if(!f||!f.files[0])return;const i=+f.dataset.up;if(REC[i])URL.revokeObjectURL(REC[i].url);REC[i]={url:URL.createObjectURL(f.files[0])};const el=ckEl(i);el.querySelector('[data-a="mine"]').disabled=false;el.querySelector('[data-a="cmp"]').disabled=false;setSt(i,"已載入你的錄音，可以對比");markDone(i);});
 done("sc1");
 }
 </script>
