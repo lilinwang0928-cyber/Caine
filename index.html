@@ -160,6 +160,14 @@ section.scene:nth-of-type(even) .ck{background:var(--bg)}
 .gh{font:700 18px "Noto Sans TC",sans-serif;margin:30px 0 0}
 .micnote{font-size:14px;color:var(--mute);margin:0 0 16px}
 .prog{font-family:"Big Shoulders Display",sans-serif;font-size:28px}
+.homage{background:var(--bg);border-top:1px solid var(--line)}
+.homage .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,64px);align-items:center;max-width:980px}
+.homage figure{margin:0}
+.homage img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 1px 0 var(--line)}
+.homage h2{font:600 clamp(26px,3.4vw,36px)/1.25 "Noto Serif TC",serif;margin:0 0 14px}
+.homage p{font:17px/1.9 "Noto Serif TC",serif;color:var(--mute);margin:0 0 12px}
+.homage .line{width:56px;height:2px;background:var(--gold);margin:0 0 18px}
+@media(max-width:700px){.homage .wrap{grid-template-columns:minmax(0,1fr)}.homage figure{max-width:420px;margin:0 auto}}
 .vstat{font-size:13px;color:var(--mute);margin:-6px 0 14px}
 .video{max-width:980px;margin:28px auto 0;background:var(--slate);color:var(--chalk);border-radius:10px;padding:clamp(16px,3vw,28px)}
 .video h3{font:800 clamp(24px,3.4vw,38px)/1.12 "Noto Sans TC",system-ui,sans-serif;margin:0 0 14px;text-wrap:balance;letter-spacing:-.01em}
@@ -366,6 +374,10 @@ textarea{width:100%;min-height:180px;font:17px/1.7 "Source Serif 4",serif;paddin
 </div></section>
 <div class="lb" id="lb" role="dialog" aria-label="放大檢視"><img id="lbImg" alt=""><button id="lbX" aria-label="關閉">×</button></div>
 
+<section class="band homage" aria-labelledby="hmT"><div class="wrap">
+ <figure><img src="img/xiao-tribute.jpg" width="900" height="1200" loading="lazy" alt="桌上一朵白花插在小玻璃瓶中，旁邊是一塊古瓦當，後方立著一幅書法"></figure>
+ <div><div class="line"></div><h2 id="hmT">蕭博士的致敬與祝福</h2><p>一朵白花，一幅書法，蕭博士以此向麥可・肯恩致敬，也獻上祝福。</p><p>學完這九場戲，也請你停下來，想想自己想把這份「何其有幸」送給誰。</p></div>
+</div></section>
 <footer class="band end"><div class="wrap">
  <img src="img/andy-walk.jpg" width="1400" height="1050" alt="大小安迪哥牽著手走在夕陽下的草原，標題 How Lucky We Are">
  <div><h2>How lucky are we all?</h2><p>大安迪哥牽著小安迪哥往前走，就像肯恩陪著諾蘭二十年，最後放手讓他自己拍。你身邊有沒有這樣一位「大安迪哥」？</p>
